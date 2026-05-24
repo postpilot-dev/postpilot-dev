@@ -2,6 +2,29 @@
 
 Stay updated with the latest features, improvements, and fixes for our PostPilot. Check out our changelog for version updates and enhancements!
 
+## 1.5.4 - 2026-05-24
+
+### Features
+
+- **Automatic Updates:** The desktop app now checks for new versions automatically on launch and prompts you to install updates, so you always stay on the latest release without manually downloading anything.
+
+- **Close Confirmation Dialog:** When closing the app, a confirmation dialog now appears showing any tabs with unsaved changes. You can save them all in one click, discard and close, or cancel. If everything is saved, the dialog offers a "Don't ask again" option to skip it in the future — and you can re-enable it anytime from Settings.
+
+### Enhancements
+
+- **Sidebar Sync:** The sidebar now stays in sync with the active tab — switching tabs automatically highlights the matching sidebar item, expands any collapsed collections or folders containing it, and scrolls it into view.
+
+- **Variable Popup Scaling:** The variable preview and suggestion popups now scale correctly when you change the app font size, keeping them properly sized and positioned at any text scale.
+
+- **Keyboard Tab Switching:** Press `Ctrl+Tab` to switch to the next open tab, or `Ctrl+Shift+Tab` to switch to the previous one. Tabs wrap around at either end.
+
+### Fixes
+
+- **Tab List Auto-Scroll:** The tab bar now reliably scrolls to the active tab in all cases — clicking a non-active tab, opening a tab from the sidebar or add button, and re-clicking an already-active tab that has been scrolled out of view.
+
+- **Keyboard Shortcut Bleed:** Fixed an issue where keyboard shortcuts (Ctrl+Enter, Ctrl+S, Ctrl+W) could still trigger background actions while a dialog was open.
+
+
 ## 1.5.2 - 2026-05-12
 
 ### Enhancements
