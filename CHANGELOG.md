@@ -1,6 +1,334 @@
+---
+title: 'Changelog'
+description: 'Stay updated with the latest features, improvements, and fixes for our PostPilot. Check out our changelog for version updates and enhancements!'
+---
 # Change log
 
 Stay updated with the latest features, improvements, and fixes for our PostPilot. Check out our changelog for version updates and enhancements!
+
+## 1.7.2 - Unreleased
+
+### Features
+
+- **Workspace Color Palettes:** Choose separate palettes for light and dark mode in Settings → Appearance.
+  - Light mode offers Cool, Neutral, Warm, and White.
+  - Dark mode offers Slate, Charcoal, and Warm.
+  - Switching modes restores the palette you last chose for that mode.
+
+### Enhancements
+
+- **Table Explorer Connection Use:** Opening or refreshing a MySQL or PostgreSQL table uses one database connection to load rows and edit metadata. Load More reuses the metadata already loaded.
+
+### Fixes
+
+- **Table Explorer Inline Editing:** Fixed an issue that could disable editing in MySQL and PostgreSQL tables with a usable key. If the app cannot verify edit metadata, rows still load in read-only mode.
+
+- **Sequence Flow database steps** show the result grid as read-only. Edit those rows from the Database Client kit or Table Explorer.
+
+## 1.7.1 - 2026-12-13
+
+### Features
+
+- **Prepared Database Query Variables:** MySQL and PostgreSQL database kits bind `{{variable}}` values as parameters.
+  - A bound value cannot change the SQL.
+  - A variable used as a table, column, or sort name is inserted as text. The editor marks it amber, and Run stays available.
+  - Sent Query shows the template, the executed SQL, and the bound parameters.
+
+- **Sequence Flow database steps** now support inline editing on desktop for single-table MySQL and PostgreSQL results with a usable primary or unique key.
+  - Preview the SQL before applying staged edits.
+  - Apply updates the rows shown in the step result.
+
+### Enhancements
+
+- **Collection Import Menu:** Postman and OpenAPI imports now open from one Import menu in the collections sidebar.
+
+### Fixes
+
+- **Database command results** now show success and the affected-row count after successful commands such as `CREATE DATABASE`, `CREATE SCHEMA`, and `UPDATE`.
+
+## 1.7.0 - 2026-11-24
+
+### Features
+
+- **Desktop Database Table Editing:** Edit cells in MySQL and PostgreSQL Table Explorer results and direct, single-table query results with a usable primary or unique key. Stage changes across rows, preview the SQL, then save or discard them together. Read-only results explain why editing is unavailable.
+
+### Enhancements
+
+- **Database Table Paging:** Choose how many rows to load at a time in Table Explorer, then load more rows beside the page controls. Table Explorer and database query results now keep row counts and page controls together above the table.
+
+- **Pending Work Review:** Closing tabs, switching workspaces, or quitting the desktop app now gives you a chance to apply or discard staged database changes and save unsaved kits before leaving. Temporary tabs with pending work stay open when you open another tab.
+
+- **Database Result Row Numbers:** Table Explorer and database query results now show each loaded row's position in a read-only `#` column.
+
+- **Precise Database Values:** Large integers, decimals, and floating-point values retain their original precision in MySQL and PostgreSQL results. JSON values distinguish a JSON `null` from a SQL `NULL` when editing.
+
+- **Result Table Scrolling:** Database results and table previews scroll vertically and horizontally in one view, so the horizontal scrollbar and column header stay in view. The database `#` column stays pinned when you scroll sideways.
+
+### Fixes
+
+- **Table Explorer Filter Typing:** Typing in the Table Explorer filter on a large result no longer lags. Column suggestions stay aligned with the text cursor.
+
+## 1.6.11 - 2026-09-26
+
+### Enhancements
+
+- **Environment Variable Tab Restore:** Open Environment Variable tabs now reopen with the rest of your workspace after restarting the desktop app or switching workspaces.
+
+## 1.6.10 - 2026-09-10
+
+### Fixes
+
+- **Flow Step Query Preview:** Editing a JSONPath query after running an HTTP flow step now immediately shows the updated result, without changing the saved request.
+
+## 1.6.9 - 2026-09-09
+
+### Enhancements
+
+- **DB Table Preview — Column Autocomplete:** The table preview filter bar now suggests column names (SQL) or field names (MongoDB) as you type. Tab or Enter inserts the highlighted name; with the list closed, Enter applies the filter.
+
+## 1.6.8 - 2026-09-06
+
+### Enhancements
+
+- **Copy Resolved API URLs:** HTTP requests can now copy a browser-ready URL directly from the URL field, with environment variables and enabled query parameters applied—no request needs to be sent first.
+
+- **JSON Viewer — Readable, Copyable Results:** Nested JSON results now follow your chosen indentation setting, preserve JSON escaping, and wrap long values when word wrap is enabled. Array indexes remain visible for navigation without being included when copying JSON.
+
+- **Clearer Required Fields:** Save and import dialogs now mark required fields and keep actions disabled until required details are provided.
+
+- **HTTP Response Tab Indicators:** Response tabs now show a body indicator and the number of returned headers for faster inspection.
+
+- **In-App Update Actions:** Available desktop updates now show a header indicator and persistent notifications with direct download and install-and-restart actions.
+
+## 1.6.7 - 2026-09-02
+
+### Enhancements
+
+- **First-Run Workspace Setup:** New desktop users can now choose to create a workspace or open an existing one. The setup flow explains that workspaces are local folders suitable for backup or Git, and previews the new folder path before creation.
+
+- **License and Trial Guidance:** The welcome screen now explains the free trial and device privacy more clearly, confirms a successful trial with its expiry date, and gives actionable recovery options for license, network, rate-limit, and update problems.
+
+- **Desktop Dialog Behavior:** Dialogs now leave the native window controls available while preventing changes to workspace controls in the header.
+
+### Fixes
+
+- **Close Confirmation Layering:** The close-confirmation dialog now remains visible and usable when another workspace dialog is already open.
+
+## 1.6.6 - 2026-08-24
+
+### Enhancements
+
+- **Resizable Panel Handles:** Thin, icon, and hidden split separators now provide a larger, reliably mouseable drag area without adding extra space between panels.
+
+### Fixes
+
+- **HTTP Client — Custom Desktop Methods:** Desktop requests now support valid custom HTTP methods such as `PROPFIND`. Invalid method names show a clear request-configuration error instead of being reported as unsupported.
+
+- **HTTP Client — Bodies on Any Method:** Request bodies now reach the server for `DELETE`, `OPTIONS`, and custom methods, including raw, URL-encoded, multipart, and binary bodies where supported.
+
+- **HTTP Client — Empty Request Values:** Enabled headers, query parameters, and form fields now preserve intentional empty values, such as `?flag=`.
+
+- **cURL Import Warnings:** cURL imports now present unsupported options as a clear, persistent warning list so you can review them before dismissing the notification.
+
+## 1.6.5 - 2026-08-21
+
+### Fixes
+
+- **HTTP Client — Repeated Headers and Query Parameters:** Multiple response headers with the same name, such as `Set-Cookie`, are now all shown instead of only the last one. Desktop requests also preserve repeated request headers and query parameters such as `?name=a&name=b`.
+
+## 1.6.4 - 2026-08-18
+
+### Enhancements
+
+- **WebSocket Message Composer:** Your current Text or JSON message is saved with the WebSocket kit. JSON messages also support `//` and `/* ... */` comments while composing; comments are removed automatically before sending, and the editor highlights JSON syntax issues as you type.
+
+## 1.6.3 - 2026-08-14
+
+### Features
+
+- **WebSocket Client:** Create desktop WebSocket kits, connect to `ws://` or `wss://` endpoints, send text or JSON messages, and monitor sent, received, connected, closed, and error events in a live message log.
+
+### Enhancements
+
+- **Message and Result View Modes:** Use consistent segmented controls to switch WebSocket and SSE messages between Raw and Pretty formatting, message input between Text and JSON, and database results between Table and JSON views.
+
+- **JSON Source Search — Clearer Matches:** Search results now highlight matching keys and values in the Data Inspector color, show more useful context for long values, and use a consistent **Go to location** action to jump to the source.
+
+### Fixes
+
+- **JSON Source Search — Large Object Values:** Search results now truncate large nested object and array values, keeping the JSON viewer responsive while still allowing users to load more or navigate to the full value.
+
+## 1.6.2 - 2026-08-10
+
+### Features
+
+- **OpenAPI/Postman Import — Paste & Drag-and-Drop:** The import dialog now shows an always-visible, editable Monaco editor for the spec/collection content. Load content by choosing a file, pasting from the clipboard, dragging & dropping a file onto the editor, or typing/editing directly — no file path required.
+
+- **DB Table Preview — Row Filter:** Enter a `WHERE` condition (SQL) or filter JSON (MongoDB) in the table preview's filter bar to narrow rows without opening a full query tab.
+
+### Enhancements
+
+- **DB Client — Cell Content Viewer:** Hover a cell and click the expand icon to open its full content (click/double-click stay free for native text selection). The panel shows the column name, highlights the selected cell, has a copy button, closes on Escape, and toggles JSON cells between Raw and Pretty formatting.
+
+- **DB Table Preview — Cell Content Viewer:** Applies the same cell content viewer improvement.
+
+- **DB Client — Column Type in Table Header:** Table view column headers now show the SQL column type (e.g. `varchar`, `int4`, `json`) beneath the column name, both in the query Table view and the schema tree's table preview.
+
+- **JSON Source Search — Performance:** Search input is now debounced, and long matched values are shown as a truncated preview ("Load more" / "Go to location") instead of being rendered in full, fixing UI freezes on large JSON/XML data.
+
+### Fixes
+
+- **Collection Search — False Positive Matches:** Search no longer matches requests/folders whose name just happens to contain the query's letters in order somewhere across unrelated words (e.g. "person" no longer matches "post terminal soon"). Fuzzy matching (for abbreviations like "guid" → "Get User By Id") now requires letters to align at word or camelCase boundaries.
+
+- **Flow — HTTP Step Response Search:** The search bar in an HTTP step's result preview is no longer disabled.
+
+- **Workspace File Corruption on Concurrent Writes:** Fixed a race condition where two rapid operations writing to the same workspace file at once (e.g. metadata, environment, or license files) could corrupt it. Writes are now atomic, so the file is always left in a valid state — though if two writes race, the later one still wins and the earlier change can be lost (writes aren't yet queued/serialized).
+
+- **DB Client — Table Scroll Position Reset:** Opening the Cell Content viewer no longer resets the table's scroll position.
+
+## 1.6.1 - 2026-08-06
+
+### Features
+
+- **DB Client — Connection via Environment Variable:** A DB Client kit's connection, database, and schema can now be bound to an environment variable instead of a fixed selection. Create a `Database Connection Reference` variable from the Environment tab (connection picker + database/schema fields) or inline from the connection dropdown in the DB Client toolbar, then bind the kit to it — switching environments automatically re-points the kit at that environment's connection. Also supported in Sequence Flow DB steps.
+
+### Enhancements
+
+- **DB Client — App Name (PostgreSQL, MongoDB):** Connections now identify themselves as `PostPilot` in server-side monitoring tools (e.g. `pg_stat_activity` for PostgreSQL, `currentOp` for MongoDB).
+
+### Fixes
+
+- **Flow — DB Client Result Mode:** Table/JSON view switch in the flow step result panel now works.
+
+- **Flow — DB Step JSON View:** JSON mode and queries now show result data in the DB step result panel.
+
+- **DB Sidebar — Active Item Scroll:** Switching to a DB client tab now scrolls the database sidebar to and highlights the matching connection, database, or schema node.
+
+## 1.6.0 - 2026-07-01
+
+### Features
+
+- **HTTP Client — SSE Support (Desktop):** Requests returning `Content-Type: text/event-stream` are automatically detected and switch the response panel to a live event log showing each event's type, data, and relative timestamp as it arrives. A connection status indicator tracks the stream lifecycle (Connecting → Connected → Closed / Error), and the Cancel button becomes **Close** while a stream is active — clicking it stops the stream but keeps events visible.
+
+### Enhancements
+
+- **DB Client — SQL Autocomplete:** Column name suggestions now appear after `AND` and `OR` keywords, covering multi-condition `WHERE`/`HAVING` clauses.
+
+- **DB Client — Schema View Table Order:** Tables and collections are now sorted alphabetically (A–Z) in the schema tree.
+
+- **Destructive Actions — Error Color:** Discard, Discard all, and Close anyway buttons in unsaved-tab dialogs now appear in red to distinguish them from safe actions.
+
+### Fixes
+
+- **DB Client — Large Result Sets No Longer Crash:** Queries returning thousands of rows (e.g. `SELECT * FROM big_table`) no longer freeze or crash the app. Results are now paginated at 500 rows per page with first/prev/next/last controls and a "Rows X–Y of N" counter.
+
+- **HTTP Client — Sent Request Curl Body Type:** Generating a curl command for a raw body (JSON, XML, etc.) without an explicit Content-Type header now auto-includes the correct `Content-Type`, so re-importing that curl restores the original body type instead of defaulting to form-data.
+
+## 1.5.10 - 2026-06-25
+
+### Enhancements
+
+- **Sequence Flow — Broken Reference Warning:** Detects steps referencing a non-existing kit and shows a warning tooltip.
+
+### Fixes
+
+- **Sequence Flow — Runner Exception Handling:** Fix unexpected errors during step execution crashing the runner.
+
+- **Sequence Flow — Restore Tab on Reopen:** Fix Sequence Flow kits not restoring when the app reopens.
+
+- **Sequence Flow — Step Query Results:** Fix query results showing "No result" when clicking a completed step to inspect its output.
+
+- **OpenAPI Import — JSON Request Body:** Fix request body examples defined as YAML block scalars (e.g. in the Elasticsearch spec) being imported as an escaped string instead of valid JSON.
+
+## 1.5.9 - 2026-06-15
+
+### Features
+
+- **New Connection — SQLite File Picker:** Added a browse button to select the SQLite database file.
+
+- **New Connection — SQLite Auto-name:** Entering a file path auto-fills the connection name with a shortened path.
+
+### Enhancements
+
+- **Database connection icon:** Use icon for connection items instead of text type name.
+
+- **New Connection — Auto-fill Defaults:** Selecting a database type auto-fills host (`localhost`) and port (MySQL: 3306, PostgreSQL: 5432, MongoDB: 27017).
+
+- **HTTP Client — Select/Deselect All:** Checkbox in the enabled column header toggles all (headers, params, form-data, url-encoded); indeterminate when mixed.
+
+- **Tab Appearance:** Active and hovered tabs now use distinct colors for clearer visual feedback.
+
+- **Sidebar Context Menu:** Right-clicking a collection, folder, or kit in the sidebar opens a context menu with the same actions as the `⋯` button (add request/query, rename, delete, etc.).
+
+### Fixes
+
+- **New Connection — Stale Validation Errors:** Switching database type now clears all field validation errors.
+
+- **HTTP Client — Cancel Request:** Cancel button now aborts the in-flight request.
+
+- **Popover & Dropdown Overflow:** Popovers (sent request/query history, workspace switcher, MongoDB query guide) and the environment selector dropdown now cap their height to the available viewport and scroll internally.
+
+## 1.5.8 - 2026-06-09
+
+### Enhancements
+
+- **Basic Auth — Variable Support in Password Field:** The password field in Basic Auth now uses the variable input, supporting `{{variableName}}` syntax. Click the eye icon to reveal the value and see variable highlights.
+
+- **Variable Support in Key Fields:** Headers, query params, form-data, and url-encoded body key fields now accept `{{variableName}}` syntax — same as value fields. Variables are resolved at send time.
+
+- **Tab Context Menu:** Added "Close to the Right" option; reordered items to: Close, Close Others, Close to the Right, Close All, Rename.
+
+- **Database Client — Row Effects:** Non-SELECT queries now display the number of affected rows in the result.
+
+- **Drag Auto-Scroll:** Dragging a tab or query item near the edge of the list now auto-scrolls the container with a wider trigger zone, making it easier to reorder items in long lists.
+
+- **JSON Body Validation:** Shows inline syntax errors in the JSON request body editor. Comments (`//` and `/* */`) are still allowed.
+
+- **Save Kit — Editable Name:** The name field is now shown when saving a new kit, allowing you to rename it before saving.
+
+- **Save Kit — Scrollable Collection List:** The collection/folder list in the save dialog now scrolls when long.
+
+- **Sidebar Sync on Tab Close:** Closing a tab syncs the sidebar selection to the newly active tab.
+
+- **Collection Search Bar:** The search bar is now sticky at the top of the sidebar.
+
+## 1.5.7 - 2026-06-02
+
+### Features
+
+- **OpenAPI Import — Richer JSON Body Examples:** Importing an OpenAPI spec now generates realistic JSON request bodies by recursively traversing `$ref` schemas, array items, and nested objects. Previously, nested objects resolved to `{}` and arrays to `[]`; now they expand with typed placeholders, enum defaults, and example values from the spec.
+
+- **OpenAPI Import — XML Body Generation:** Operations with `application/xml` or `text/xml` request bodies now import a properly structured XML body, respecting `xml.name` for element names and `xml.wrapped` for array wrapping. Previously the importer incorrectly stored JSON in the XML body field.
+
+- **OpenAPI Import — Multi-Content-Type:** Importing an operation that offers multiple body types (e.g. JSON + form-data, or XML + url-encoded) now populates all applicable body fields simultaneously. Previously only the first matching content type was imported and the others were discarded.
+
+## 1.5.6 - 2026-05-30
+
+### Features
+
+- **Extract to Variable:** Right-click any JSON key in a data viewer (Raw Query, HTTP response, DB result) to extract that value into a variable. Creates a new query with the full JSONPath set; variable name is prefilled from the last path segment.
+
+- **Collection Search:** A search bar in the Collections sidebar filters kits, folders, and collections as you type. HTTP kits match on method and name (e.g. "get user" matches a GET kit named "user"). Matching ancestors auto-expand; drag reorder is disabled while a search is active.
+
+### Enhancements
+
+- **Flow Kit — Eager Tree Preload:** Opening a Sequence Flow tab now silently preloads all unloaded collections and folders in the background. Selecting a collection or folder checkbox in the kit picker immediately propagates to all its child kits, without needing to manually expand each node first.
+
+- **Responsive Header:** Labels in the header (workspace name, app name, command palette text, trial status) collapse progressively as the window narrows. Window controls are always visible.
+
+### Fixes
+
+- **HTTP Response Viewer:** Array index decorations now appear in the response panel, and query results no longer reset when you click into and out of the response body.
+
+## 1.5.5 - 2026-05-26
+
+### Features
+
+- **Command Palette:** Press `F1` to open a searchable list of commands (tab management, font scale, settings). Includes a "New Kit" group to open a new API Request, Data Query, DB Query (desktop only), or Flow (desktop only) tab directly from the keyboard.
+
+### Enhancements
+
+- **Tab List Scroll Scaling:** Mouse wheel and the left/right scroll buttons in the tab bar now scale their scroll distance with the app font size, keeping the number of tabs traversed per scroll consistent at any text scale.
 
 ## 1.5.4 - 2026-05-24
 
@@ -24,6 +352,19 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Keyboard Shortcut Bleed:** Fixed an issue where keyboard shortcuts (Ctrl+Enter, Ctrl+S, Ctrl+W) could still trigger background actions while a dialog was open.
 
+## 1.5.3 - 2026-05-13
+
+### Enhancements
+
+- **Tab Closing Shortcut:** Added the Ctrl+W (Cmd+W on Mac) shortcut to instantly close the current tab.
+
+- **Sequence Flow Creation:** Added options to create a new sequence flow directly from the collection context menu, folder context menu, and the main dashboard view.
+
+- **Smart Column Widths:** Table columns now auto-size based on header name and sample row content, and scale with the app's font size setting for a better fit at any zoom level.
+
+### Fixes
+
+- **Sequence Flow Deletion:** Fixed an issue where deleting a sequence flow did not immediately update the sidebar and cache.
 
 ## 1.5.2 - 2026-05-12
 
@@ -40,7 +381,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 - **Tab List Scrolling:** Fixed an issue where the right-scroll button would incorrectly persist even when the tab list was fully scrolled to the end.
 
 - **Kit Ordering:** Fixed an issue where the custom display order of folders and kits within a collection was not correctly loaded and restored when opening the app.
-
 
 ## 1.5.1 - 2026-05-03
 
@@ -61,7 +401,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 - **Table View Query:** Fixed an issue where table view could not load data, as a side effect of the multi-database connection feature.
 
 - **Collection Tab Save:** Fixed an issue where saving and closing a Collection tab would mistakenly prompt to save a new kit instead of saving the collection authentication settings.
-
 
 ## 1.5.0 - 2026-05-02
 
@@ -85,6 +424,33 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Shortcut Interference:** Fixed a bug where the `Ctrl+Enter` shortcut would only trigger for the most recently opened tab, failing to execute in previously opened but currently active tabs.
 
+## 1.4.9 - 2026-04-30
+
+### Features
+
+- **SSL Certificate Settings:** Added a new setting to accept invalid or self-signed SSL certificates — essential for connecting to internal development or testing servers (Desktop only).
+
+- **Kit Reordering:** Drag and drop to reorder kits within a folder or collection — order is saved and restored across sessions. All kit types (raw query, HTTP client, database client) appear in a single unified list and can be freely moved between folders and collections.
+
+- **Compare Mode:** Instantly compare two versions of your JSON data side by side in the data viewer — available across raw query, HTTP client, and database client kits.
+
+- **Database Search:** Easily find the database you need with a new search bar built directly into the database connection and schema selection menus.
+
+### Enhancements
+
+- **JSON Word Wrap & Configuration:** Long string values and keys in the JSON viewer now wrap automatically to prevent horizontal scrolling. You can also independently toggle word wrap for the Data viewer and Query results directly from their respective settings menus.
+
+- **Database Connection Validation:** The Run button now verifies that you've selected a connection, database, and schema before executing a query, instantly highlighting any missing fields.
+
+- **Faster Tab Navigation:** Scrolling through the tab bar is now faster when you have many tabs open.
+
+- **HTTP Client Tab Badges:** Visual badges and status indicators on the HTTP Client tabs now show the number of active headers, parameters, and settings at a glance, plus status dots for Body and Auth configurations.
+
+### Fixes
+
+- **Schema Selection:** Fixed a bug where PostgreSQL queries would ignore the user-selected schema and fall back to the connection's default path instead.
+
+- **Dropdown Height Limits:** Dropdown menus for database selection now have a maximum height, preventing them from extending off-screen.
 
 ## 1.4.8 - 2026-04-20
 
@@ -107,7 +473,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 ### Fixes
 
 - **HTTP Request Timeout Unsaved:** Fixed an issue where kits created before the timeout feature was added were incorrectly marked as unsaved due to a default timeout value of -1.
-
 
 ## 1.4.7 - 2026-04-17
 
@@ -133,7 +498,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Workspace Creation After Delete:** Fixed an issue where deleting the active workspace left the app in a broken state, making it impossible to add or create a new workspace.
 
-
 ## 1.4.6 - 2026-04-10
 
 ### Features
@@ -145,7 +509,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 ### Enhancements
 
 - **Collapsible Query Panel for Raw Data Kit:** The query section in the raw data query kit is now always visible alongside the result — collapse it to a thin strip when you need more space.
-
 
 ## 1.4.5 - 2026-04-05
 
@@ -159,7 +522,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Variable Extraction:** Fixed a race condition where running a kit with multiple extraction queries could corrupt the environment variable storage. All queries now complete first, then variables are saved in a single write.
 
-
 ## 1.4.4 - 2026-03-31
 
 ### Features
@@ -169,7 +531,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 - **Hex Dump Viewer:** Renders binary data as offset, hex bytes, and ASCII columns — first 4 KB shown with "Load more" for larger payloads.
 
 - **Ctrl+S to Save Collection:** Press Ctrl+S to save the current collection without reaching for the toolbar.
-
 
 ## 1.4.3 - 2026-03-30
 
@@ -184,7 +545,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 ### Fixes
 
 - **Database Connection:** URL-encoded username and password to prevent authentication errors when credentials contain special characters.
-
 
 ## 1.4.2 - 2026-03-28
 
@@ -212,7 +572,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Query Panel State Preserved:** Hiding and re-showing the query panel no longer resets its contents.
 
-
 ## 1.4.1 - 2026-03-27
 
 ### Features
@@ -229,7 +588,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Tab Flash on Re-click:** Clicking an already-active tab now briefly highlights it, confirming your click was registered without switching context.
 
-
 ## 1.4.0 - 2026-03-24
 
 ### Features
@@ -244,7 +602,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Query Kit Input Persisted:** The input text of a query kit is now saved and restored when you reopen it.
 
-
 ## 1.3.10 - 2026-03-19
 
 ### Enhancements
@@ -256,7 +613,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 - **Enable/Disable Query Parameters:** Toggle individual query parameters on or off without removing them, making it easier to test different combinations.
 
 - **Variable Preview Always Editable:** Variable previews can now be edited at any time without opening the environment editor.
-
 
 ## 1.3.9 - 2026-03-15
 
@@ -273,7 +629,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 ### Enhancements
 
 - **Improved Network Error Diagnostics:** Specific error types (Connection Refused, DNS Error, Timeout, TLS Error) when API requests fail, with runtime details and OS-level codes.
-
 
 ## 1.3.8 - 2026-02-17
 
@@ -297,8 +652,7 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Example Loading:** Fixed example data not loading properly on first use.
 
-
-## 1.3.7 - 2026-02-07
+## 1.3.7 - 2026-02-04
 
 ### Features
 
@@ -316,13 +670,11 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Variable Value Input Height:** Fixed text area height limit for long values.
 
-
 ## 1.3.6 - 2026-02-04
 
 ### Features
 
 - **Data Preview for Query Results:** Visualize query results directly as images, PDFs, or tables without leaving the inspector. Supports Base64 and byte array formats, auto-detects the preview type, and lets you toggle between raw and rendered views on the fly.
-
 
 ## 1.3.5 - 2026-01-30
 
@@ -332,8 +684,7 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 ### Fixes
 
-- **Linux Compatibility:** Fixed compilation errors on Linux systems.
-
+- **Linux Compatibility:** Fixed compilation errors on Linux systems. 
 
 ## 1.3.4 - 2026-01-27
 
@@ -348,7 +699,6 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 - **Multi-line Variable Support:** Environment variable values now support multiple lines of text for better handling of long values like API keys or JSON configurations.
 
 - **Compare API Responses:** Previous responses are now preserved when executing new requests, allowing you to use compare mode for analyzing changes in your JSON path queries.
-
 
 ## 1.3.3 - 2026-01-12
 
