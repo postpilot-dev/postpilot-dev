@@ -25,11 +25,11 @@ https://github.com/user-attachments/assets/a759e944-c214-4c7a-95f5-134420f69963
 
 | Platform | File | Requirement |
 |----------|------|-------------|
-| Windows | `PostPilot-Setup-x.x.x.exe` | Windows 10 or later |
-| macOS | `PostPilot-x.x.x.dmg` | macOS 10.15 or later |
-| Linux | `PostPilot-x.x.x.AppImage` | Ubuntu 18.04+, Fedora 32+ |
+| Windows | `PostPilot_VERSION_x64-setup.exe` | Windows 10 or later |
+| macOS | `PostPilot_VERSION_aarch64.dmg` | macOS 10.15 or later, Apple silicon |
+| Linux | `PostPilot_VERSION_amd64.AppImage` | x86-64 Linux |
 
-> See the [Releases](../../releases) page for all versions and release notes.
+Get installers and release notes from [GitHub Releases](../../releases).
 
 ---
 
@@ -54,46 +54,45 @@ https://github.com/user-attachments/assets/a759e944-c214-4c7a-95f5-134420f69963
 
 ---
 
+## Verify your download
+
+Starting with 1.7.2, PostPilot publishes a Minisign signature for each Windows installer, macOS disk image, and Linux AppImage.
+
+1. Install [Minisign](https://jedisct1.github.io/minisign/).
+2. From the same [GitHub release](../../releases), download the installer and its matching `.minisig` file. Save both beside the [PostPilot public key](postpilot.minisign.pub).
+3. Run the command for your download. Replace `1.7.2` in both filenames if you downloaded a different version.
+
+| Platform | Verification command |
+|----------|----------------------|
+| Windows | `minisign -Vm PostPilot_1.7.2_x64-setup.exe -x PostPilot_1.7.2_x64-setup.exe.minisig -p postpilot.minisign.pub` |
+| macOS | `minisign -Vm PostPilot_1.7.2_aarch64.dmg -x PostPilot_1.7.2_aarch64.dmg.minisig -p postpilot.minisign.pub` |
+| Linux | `minisign -Vm PostPilot_1.7.2_amd64.AppImage -x PostPilot_1.7.2_amd64.AppImage.minisig -p postpilot.minisign.pub` |
+
+- **Verification passes** → Continue with installation.
+- **Verification fails** → Stop and download the files again from GitHub Releases.
+
+The app verifies in-app updates automatically. For older Linux releases that include a GPG signature, use the [legacy GPG public key](linux/postpilot-linux-signing-public.asc).
+
 ## Installation
 
 ### Windows
-1. Download `PostPilot-Setup-x.x.x.exe`
-2. Run the installer and follow the wizard
-3. Launch from Start menu or desktop shortcut
+
+Starting with 1.7.2, the Windows installer ships without Authenticode signing. [Microsoft Defender SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) may show a warning.
+
+1. Run the verified `.exe` installer.
+2. Follow the setup wizard and launch PostPilot from the Start menu.
 
 ### macOS
-1. Download `PostPilot-x.x.x.dmg`
-2. Open the DMG, drag PostPilot to Applications
-3. Launch from Applications
 
-> If you see a security warning: System Preferences → Security & Privacy → "Open Anyway"
+[Gatekeeper](https://support.apple.com/en-us/102445) applies Apple's signing and notarization checks when you launch a downloaded app.
+
+1. Open the verified `.dmg`.
+2. Drag PostPilot to Applications and launch it from there.
 
 ### Linux
-1. Download `PostPilot-x.x.x.AppImage`
-2. `chmod +x PostPilot-x.x.x.AppImage`
-3. `./PostPilot-x.x.x.AppImage`
 
-<details>
-<summary>Verify Linux release (recommended)</summary>
-
-All Linux releases are signed with GPG and include SHA256 checksums.
-
-**Import signing key (once):**
-```bash
-curl -fsSL https://raw.githubusercontent.com/postpilot-dev/postpilot-dev/main/linux/postpilot-linux-signing-public.asc | gpg --import
-```
-
-**Verify:**
-```bash
-gpg --verify PostPilot_1.x.x_amd64.AppImage.asc PostPilot_1.x.x_amd64.AppImage
-sha256sum -c PostPilot_1.x.x_amd64.AppImage.sha256
-```
-
-Expected output:
-- `Good signature from "Lac Tran An (PostPilot.Dev Linux Release Signing Key) <anlac96.it@gmail.com>"`
-- `PostPilot_1.x.x_amd64.AppImage: OK`
-
-</details>
+1. Run `chmod +x PostPilot_VERSION_amd64.AppImage` on the verified download.
+2. Run `./PostPilot_VERSION_amd64.AppImage`. Replace `VERSION` in both commands with the version you downloaded.
 
 ---
 
