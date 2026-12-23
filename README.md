@@ -56,6 +56,10 @@ Get installers and release notes from [GitHub Releases](../../releases).
 
 ## Verify your download
 
+Always download PostPilot over HTTPS using the links on [postpilot.dev](https://postpilot.dev) or directly from our [official GitHub Releases](https://github.com/postpilot-dev/postpilot-dev/releases).
+
+For an extra check before your first install, use Minisign to confirm that your download matches the file we signed. Follow the steps below. For later upgrades, use the in-app updater, which verifies each update before installing it.
+
 Starting with 1.7.2, PostPilot publishes a Minisign signature for each Windows installer, macOS disk image, and Linux AppImage.
 
 1. Install [Minisign](https://jedisct1.github.io/minisign/).
@@ -71,7 +75,7 @@ Starting with 1.7.2, PostPilot publishes a Minisign signature for each Windows i
 - **Verification passes** → Continue with installation.
 - **Verification fails** → Stop and download the files again from GitHub Releases.
 
-The app verifies in-app updates automatically. For older Linux releases that include a GPG signature, use the [legacy GPG public key](linux/postpilot-linux-signing-public.asc).
+For older Linux releases that include a GPG signature, use the [legacy GPG public key](linux/postpilot-linux-signing-public.asc).
 
 ## Installation
 
@@ -79,19 +83,19 @@ The app verifies in-app updates automatically. For older Linux releases that inc
 
 Starting with 1.7.2, the Windows installer ships without Authenticode signing. [Microsoft Defender SmartScreen](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation) may show a warning.
 
-1. Run the verified `.exe` installer.
+1. Run the `.exe` installer.
 2. Follow the setup wizard and launch PostPilot from the Start menu.
 
 ### macOS
 
 [Gatekeeper](https://support.apple.com/en-us/102445) applies Apple's signing and notarization checks when you launch a downloaded app.
 
-1. Open the verified `.dmg`.
+1. Open the `.dmg`.
 2. Drag PostPilot to Applications and launch it from there.
 
 ### Linux
 
-1. Run `chmod +x PostPilot_VERSION_amd64.AppImage` on the verified download.
+1. Run `chmod +x PostPilot_VERSION_amd64.AppImage` on the downloaded AppImage.
 2. Run `./PostPilot_VERSION_amd64.AppImage`. Replace `VERSION` in both commands with the version you downloaded.
 
 ---
