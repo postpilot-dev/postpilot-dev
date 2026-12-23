@@ -17,7 +17,15 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 ### Enhancements
 
+- **Collections Sidebar:** Click a collection or folder row to expand or collapse it.
+  - Collection, folder, and kit rows share the same height, and kit icons align with sibling folder icons.
+  - Open **Collection Settings** from the collection’s **…** menu.
+
 - **Table Explorer Connection Use:** Opening or refreshing a MySQL or PostgreSQL table uses one database connection to load rows and edit metadata. Load More reuses the metadata already loaded.
+
+- **Virtualized Tables** make large database results and table previews open and scroll more smoothly, and draft edits stay open when their rows scroll out of view.
+
+- **Desktop Download Verification:** You can verify Windows, macOS, and Linux downloads with Minisign. The Windows installer ships without an Authenticode signature, so SmartScreen may show a warning. [Verify your download](https://github.com/postpilot-dev/postpilot-dev#verify-your-download).
 
 ### Fixes
 
