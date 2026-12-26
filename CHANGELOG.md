@@ -6,6 +6,12 @@ description: 'Stay updated with the latest features, improvements, and fixes for
 
 Stay updated with the latest features, improvements, and fixes for our PostPilot. Check out our changelog for version updates and enhancements!
 
+## 1.7.3 - Unreleased
+
+### Enhancements
+
+- **Database Grid Scrolling:** Table Explorer and Database Client use less processing time when you scroll through large results.
+
 ## 1.7.2 - 2026-12-23
 
 ### Features
