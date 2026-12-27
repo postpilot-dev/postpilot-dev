@@ -12,6 +12,8 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Database Grid Scrolling:** Table Explorer and Database Client use less processing time when you scroll through large results.
 
+- **Palette Previews:** Compare light and dark palettes using workspace thumbnails in Settings → Appearance.
+
 ## 1.7.2 - 2026-12-23
 
 ### Features
