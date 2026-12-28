@@ -8,11 +8,19 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 ## 1.7.3 - Unreleased
 
+### Features
+
+- **Workspace Color Schemes:** Choose from 12 color schemes in Settings → Appearance to change action buttons, selections, and Inspector controls in both light and dark mode.
+  - Sky is the default. Sapphire pairs blue actions with a muted teal Inspector.
+  - The Cool light palette is now called Tinted. Its sidebar and panels follow your color scheme.
+
 ### Enhancements
 
 - **Database Grid Scrolling:** Table Explorer and Database Client use less processing time when you scroll through large results.
 
-- **Palette Previews:** Compare light and dark palettes using workspace thumbnails in Settings → Appearance.
+- **Palette Previews:** Compare all four light palettes and three dark palettes side by side in Settings → Appearance.
+
+- **Inspector Keyboard Controls:** Focus PATH and press Enter or Space to paste a query from the clipboard. Focus rings show which control is active.
 
 ## 1.7.2 - 2026-12-23
 
