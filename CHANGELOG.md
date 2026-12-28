@@ -16,6 +16,11 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 ### Enhancements
 
+- **Native Window Controls:** The license screen and workspace now use your system’s window controls on macOS and Linux.
+  - On macOS, the red, yellow, and green buttons appear in the upper-left corner.
+  - On Linux, your desktop environment controls the title bar and button layout.
+  - macOS may still ask you to approve PostPilot in System Settings → Privacy & Security on first launch.
+
 - **Database Grid Scrolling:** Table Explorer and Database Client use less processing time when you scroll through large results.
 
 - **Palette Previews:** Compare all four light palettes and three dark palettes side by side in Settings → Appearance.
