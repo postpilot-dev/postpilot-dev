@@ -18,6 +18,11 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
 
 - **Database Grid Scrolling:** Table Explorer and Database Client use less processing time when you scroll through large results.
 
+- **Database Tree Ordering:** The sidebar sorts databases, schemas, tables, and collections by name.
+  - Natural sorting: `table2` comes before `table10`.
+  - PostgreSQL lists `public` first, followed by user schemas and then system schemas.
+  - MySQL lists `information_schema`, `mysql`, `performance_schema`, and `sys` after user databases.
+
 - **Palette Previews:** Compare all four light palettes and three dark palettes side by side in Settings → Appearance.
 
 - **Inspector Keyboard Controls:** Focus PATH and press Enter or Space to paste a query from the clipboard. Focus rings show which control is active.
