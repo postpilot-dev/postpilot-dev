@@ -27,6 +27,8 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
   - On Linux, your desktop environment controls the title bar and button layout.
   - macOS may still ask you to approve PostPilot in System Settings → Privacy & Security on first launch.
 
+- **Table Explorer Tabs:** Double-click a table or MongoDB collection in the schema tree to keep its tab open while you preview others.
+
 ## 1.7.2 - 2026-12-23
 
 ### Features
