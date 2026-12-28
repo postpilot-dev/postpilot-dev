@@ -23,6 +23,9 @@ Stay updated with the latest features, improvements, and fixes for our PostPilot
   - PostgreSQL lists `public` first, followed by user schemas and then system schemas.
   - MySQL lists `information_schema`, `mysql`, `performance_schema`, and `sys` after user databases.
 
+- **JSON Viewer Minimap:** Use the minimap to spot changes in Compare mode.
+  - Toggle Minimap in JSON Viewer settings to show or hide it in raw data, JSON preview, and Compare mode.
+
 - **Palette Previews:** Compare all four light palettes and three dark palettes side by side in Settings → Appearance.
 
 - **Inspector Keyboard Controls:** Focus PATH and press Enter or Space to paste a query from the clipboard. Focus rings show which control is active.
