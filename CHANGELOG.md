@@ -6,7 +6,7 @@ description: 'Stay updated with the latest features, improvements, and fixes for
 
 Stay updated with the latest features, improvements, and fixes for our PostPilot. Check out our changelog for version updates and enhancements!
 
-## 1.7.3 - Unreleased
+## 1.7.3 - 2026-12-29
 
 ### Features
 
